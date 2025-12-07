@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate Yummy Bite Cafe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF9F1C; 
+            --secondary: #FFBF69;
+            --bg-dark: #2EC4B6;
+            --text: #333;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #111; 
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+        .c1 { width: 300px; height: 300px; background: var(--primary); top: -50px; left: -50px; }
+        .c2 { width: 200px; height: 200px; background: var(--bg-dark); bottom: -50px; right: -50px; }
+
+        .container {
+            position: relative;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 380px;
+            width: 85%;
+            z-index: 10;
+        }
+
+        .cafe-logo {
+            width: 90px;
+            height: 90px;
+            background: #fff;
+            border-radius: 50%;
+            margin: -85px auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            color: var(--primary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 4px solid var(--primary);
+        }
+
+        h2 {
+            margin: 10px 0 5px;
+            color: var(--text);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 25px;
+            flex-direction: row-reverse; 
+        }
+
+        .stars input { display: none; }
+
+        .stars label {
+            font-size: 42px;
+            color: #e0e0e0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .stars label:hover,
+        .stars label:hover ~ label,
+        .stars input:checked ~ label {
+            color: #ffd700; 
+            transform: scale(1.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, var(--primary), #ff6b6b);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 159, 28, 0.3);
+            transition: transform 0.2s;
+            width: 100%;
+        }
+
+        .submit-btn:active { transform: scale(0.95); }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            font-family: inherit;
+            resize: none;
+            height: 100px;
+            background: #f9f9f9;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-circle c1"></div>
+    <div class="bg-circle c2"></div>
+
+    <div class="container" id="main-box">
+        <div class="cafe-logo">
+            <i class="fas fa-burger"></i>
+        </div>
+        
+        <h2>Yummy Bite Cafe</h2>
+        <p>How was the food today?</p>
+
+        <!-- Star Rating -->
+        <div class="stars">
+            <input type="radio" name="rating" id="star5" value="5" onclick="setRating(5)">
+            <label for="star5" title="Excellent"><i class="fas fa-star"></i></label>
+            
+            <input type="radio" name="rating" id="star4" value="4" onclick="setRating(4)">
+            <label for="star4" title="Good"><i class="fas fa-star"></i></label>
+            
+            <input type="radio" name="rating" id="star3" value="3" onclick="setRating(3)">
+            <label for="star3" title="Average"><i class="fas fa-star"></i></label>
+            
+            <input type="radio" name="rating" id="star2" value="2" onclick="setRating(2)">
+            <label for="star2" title="Poor"><i class="fas fa-star"></i></label>
+            
+            <input type="radio" name="rating" id="star1" value="1" onclick="setRating(1)">
+            <label for="star1" title="Terrible"><i class="fas fa-star"></i></label>
+        </div>
+
+        <button class="submit-btn" onclick="processReview()">Submit</button>
+    </div>
+
+    <script>
+        // --- 100% WORKING GOOGLE LINK ---
+        // This opens the Maps page directly. No complex IDs that expire.
+        const GOOGLE_LINK = "https://www.google.com/maps/place/Yummy+Bite+Cafe/@28.635134,77.031975,17z"; 
+        
+        // Owner's WhatsApp
+        const OWNER_WHATSAPP = "919999999999"; 
+        
+        // ----------------
+
+        let selectedRating = 0;
+
+        function setRating(val) {
+            selectedRating = val;
+        }
+
+        function processReview() {
+            if (selectedRating === 0) {
+                alert("Please touch a star!");
+                return;
+            }
+
+            const container = document.getElementById('main-box');
+
+            if (selectedRating >= 4) {
+                // HAPPY -> GOOGLE REVIEW
+                container.innerHTML = `
+                    <div style="padding:20px;">
+                        <i class="fas fa-heart" style="font-size:60px; color:#ff4757; margin-bottom:15px; animation: bounce 1s infinite;"></i>
+                        <h2 style="color:#2c3e50;">Awesome!</h2>
+                        <p>Thank you! Please give us 5 Stars on Google.</p>
+                        <button class="submit-btn" onclick="window.location.href='${GOOGLE_LINK}'">
+                            Rate on Google <i class="fab fa-google"></i>
+                        </button>
+                    </div>
+                    <style>@keyframes bounce {0%, 100% {transform: translateY(0);} 50% {transform: translateY(-10px);}}</style>
+                `;
+            } else {
+                // SAD -> WHATSAPP
+                container.innerHTML = `
+                    <div style="padding:10px;">
+                        <i class="fas fa-sad-tear" style="font-size:50px; color:#f39c12; margin-bottom:15px;"></i>
+                        <h2>We are Sorry!</h2>
+                        <p>Tell us what went wrong. We will fix it.</p>
+                        <textarea id="complaint" placeholder="Example: Burger was cold..."></textarea>
+                        <button class="submit-btn" onclick="sendComplaint()">
+                            Send to Owner <i class="fab fa-whatsapp"></i>
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function sendComplaint() {
+            const text = document.getElementById('complaint').value;
+            if(!text) return;
+            
+            const msg = `*Feedback for Yummy Bite Cafe*%0A%0ARating: ${selectedRating} Stars%0AIssue: ${text}`;
+            window.location.href = `https://wa.me/${OWNER_WHATSAPP}?text=${msg}`;
+        }
+    </script>
+
+</body>
+</html>
